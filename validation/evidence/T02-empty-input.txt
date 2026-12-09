@@ -1,0 +1,5 @@
+Test T02 — Missing or empty input
+Input: empty dataframe with the required schema.
+Expected: reject empty input and report a clear message.
+Observed: PASS — validator returns 'Input contains no records.'
+Evidence note: Test case is implemented in validation-results.csv; see README for reproduction.

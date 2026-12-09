@@ -1,0 +1,5 @@
+Test T03 — Constraint violation
+Input: synthetic test record with storage_gb=11.
+Expected: reject values above the documented demo maximum of 10 GB.
+Observed: PASS — validator returns 'storage_gb must be between 0 and 10 for this demo.'
+Evidence note: 10 GB is the maximum observed in the supplied practice data and is adopted only as a demo validation constraint.

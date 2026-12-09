@@ -1,0 +1,5 @@
+Test T01 — Normal input
+Input: supplied practice-data.csv (24 rows, 5 columns)
+Expected: all records pass validation and output CSV is created.
+Observed: PASS — 24 records validated; processed-practice-data.csv created.
+Evidence note: Reproduce with: python src/process_data.py

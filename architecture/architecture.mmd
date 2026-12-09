@@ -1,0 +1,25 @@
+flowchart TB
+    U[Demo User / Browser]
+    subgraph NET[Network Boundary]
+      EDGE[Public HTTPS Entry / Web Front End]
+      APP[Private Processing Layer]
+    end
+    subgraph ID[Identity Boundary]
+      VIEW[Demo Viewer: read-only]
+      PROC[Processor Role: validate and write output]
+      ADMIN[Storage Admin: restricted administration]
+    end
+    subgraph STORE[Storage Boundary]
+      RAW[(Original Input Store: read-only after upload)]
+      OUT[(Processed Output Store)]
+      LOG[(Validation Logs / Evidence)]
+    end
+    U -->|HTTPS| EDGE
+    EDGE -->|validated request| APP
+    VIEW -. access .-> EDGE
+    PROC -. least privilege .-> APP
+    APP -->|read| RAW
+    APP -->|write| OUT
+    APP -->|write test results| LOG
+    ADMIN -. restricted management .-> RAW
+    ADMIN -. restricted management .-> OUT

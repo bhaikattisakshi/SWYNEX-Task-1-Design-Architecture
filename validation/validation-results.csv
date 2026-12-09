@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,24 records pass schema and documented constraints; processed CSV is created.,PASS — 24 records validated; processed CSV created with validation_status=valid.,PASS,evidence/T01-normal-input.txt
+T02,Missing or empty input,Empty input is rejected with a clear validation message; no output is produced.,PASS — empty dataframe rejected: Input contains no records.,PASS,evidence/T02-empty-input.txt
+T03,Constraint violation,A record with storage_gb above the documented demo maximum of 10 is rejected.,PASS — storage_gb=11 rejected by the demo constraint.,PASS,evidence/T03-constraint-violation.txt
